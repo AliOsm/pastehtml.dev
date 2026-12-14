@@ -200,10 +200,9 @@
   </div>
 </header>
 
-<p class="lede">pastehtml.dev publishes one thing: a single HTML file. Markdown is not HTML — so to share a
-<code>.md</code> we wrap it in a thin HTML shell that <strong>renders the Markdown in the reader's browser</strong>.
-The raw Markdown rides along inside the file (easy to view-source and copy), and a tiny script turns it into the
-pretty page you see.</p>
+<p class="lede">Upload a <code>.md</code> file and pastehtml.dev renders it into a shareable HTML page.
+Use the Markdown Forge below if you want to preview and download an HTML version first. The Forge export
+keeps the Markdown source in the file and renders it in the reader's browser.</p>
 
 <div class="callout">
   <span class="tag">The recipe</span>
@@ -275,7 +274,7 @@ function greet(name) {
 
 <div class="callout warn">
   <span class="tag">⚠ A couple of honest caveats</span>
-  <p>The page renders in the browser, so readers need JavaScript on. Pin the CDN versions (this forge does)
+  <p>Forge exports render the Markdown in the browser, so readers need JavaScript on. Pin the CDN versions (this forge does)
   so your page can't break when a library ships a new major. And keep it self-contained — relative image
   links won't resolve on a paste's isolated origin, so use full <code>https://</code> image URLs or data URIs.</p>
 </div>
@@ -284,24 +283,29 @@ function greet(name) {
 
 <div class="panel">
   <h3>Option A — Drag &amp; drop</h3>
-  <p>Drop the downloaded <code>.html</code> onto <a href="https://pastehtml.dev">pastehtml.dev</a> and copy the
-  <code>https://&lt;token&gt;.pastehtml.dev/</code> link it hands back.</p>
+  <p>Drop your <code>.md</code> file or the <code>.html</code> file exported by the Forge onto
+  <a href="https://pastehtml.dev">pastehtml.dev</a>, then copy the <code>https://&lt;token&gt;.pastehtml.dev/</code>
+  link it gives you.</p>
 </div>
 
 <div class="panel">
   <h3>Option B — The API (one-liner)</h3>
-  <p>Already have your Markdown rendered to a file? Ship it straight from the terminal:</p>
-<pre dir="ltr"><code class="language-bash code-snippet">curl -F "file=@document.html" https://pastehtml.dev/api/pastes</code></pre>
+  <p>Send an existing Markdown file directly from the terminal:</p>
+<pre dir="ltr"><code class="language-bash code-snippet">curl -F "file=@document.md" https://pastehtml.dev/api/pastes</code></pre>
   <p>The <code>201</code> response gives you the shareable <code>live_url</code> and a one-time
   <code>update_token</code> — keep it to <code>PATCH</code> the same link when the doc changes. Full guide:
   <a href="https://pastehtml.dev/llms.txt">pastehtml.dev/llms.txt</a>.</p>
-  <p style="margin-top:0.9rem">Agents can skip the forge entirely: convert Markdown to this shell server-side, then POST it.</p>
+  <p>To upload a Forge export, use its <code>.html</code> file in the same command.</p>
 </div>
+
+<p>Once you've published a page you intend to share by link, open its live URL in a private window or a
+<a href="https://cloudbrowser.tv/browser-sandbox">fresh browser sandbox</a>. Check the headings, images and
+code blocks before sending the link.</p>
 
 <div class="issue"><h2>What the forge bakes in</h2></div>
 
-<p>The published file is just your Markdown plus this renderer. Here's the heart of it — the same code runs
-in the preview above and in every page you build:</p>
+<p>A Forge export contains your Markdown and the renderer below. The same code runs in the preview
+and in each HTML file exported by the Forge:</p>
 
 <pre dir="ltr"><code class="language-html code-snippet">&lt;script type="text/markdown" id="md"&gt;
 # Your Markdown lives here, verbatim
@@ -343,10 +347,9 @@ in the preview above and in every page you build:</p>
   </div>
 </header>
 
-<p class="lede">ينشر <bdi dir="ltr">pastehtml.dev</bdi> شيئًا واحدًا: ملفّ HTML واحدًا. وماركداون ليس HTML —
-لذا لمشاركة ملفّ <code>.md</code> نلفّه بقشرة HTML رفيعة <strong>تُصيِّر الماركداون داخل متصفّح
-القارئ</strong>. يرافق نصُّ الماركداون الخامّ الملفَّ (يسهل عرض مصدره ونسخه)، وسكربتٌ صغير يحوّله إلى
-الصفحة الأنيقة التي تراها.</p>
+<p class="lede">ارفع ملفّ <code>.md</code> ليحوّله <bdi dir="ltr">pastehtml.dev</bdi> إلى صفحة HTML قابلة للمشاركة.
+استخدم أداة الماركداون أدناه إذا أردت معاينة نسخة HTML وتنزيلها أولًا. يحتفظ الملفّ المصدَّر بنصّ الماركداون
+الأصلي ويعرضه داخل متصفّح القارئ.</p>
 
 <div class="callout">
   <span class="tag">الوصفة</span>
@@ -418,7 +421,8 @@ function greet(name) {
 
 <div class="callout warn">
   <span class="tag">⚠ ملاحظتان صادقتان</span>
-  <p>تُصيَّر الصفحة في المتصفّح، لذا يحتاج القرّاء إلى تفعيل جافاسكربت. ثبِّت إصدارات الـ CDN (تفعل هذه
+  <p>تعرض الملفات المصدَّرة من الأداة الماركداون داخل المتصفّح، لذا يحتاج القرّاء إلى تفعيل جافاسكربت.
+  ثبِّت إصدارات الـ CDN (تفعل هذه
   الأداة ذلك) كي لا تنكسر صفحتك حين تُصدر مكتبةٌ نسخةً رئيسيّةً جديدة. وأبقِها مكتفيةً ذاتيًّا — فالروابط
   النسبيّة للصور لن تُحلَّ على النطاق المعزول للصفحة المنشورة، لذا استخدم روابط صورٍ كاملةً بـ <code>https://</code>
   أو معرّفات بيانات (data URIs).</p>
@@ -428,24 +432,29 @@ function greet(name) {
 
 <div class="panel">
   <h3>الخيار (أ) — السحب والإفلات</h3>
-  <p>أفلِت ملفّ <code>.html</code> المُنزَّل على <a href="https://pastehtml.dev">pastehtml.dev</a> وانسخ
-  رابط <code>https://&lt;token&gt;.pastehtml.dev/</code> الذي يمنحك إيّاه.</p>
+  <p>أفلِت ملفّ <code>.md</code> أو ملفّ <code>.html</code> المصدَّر من الأداة على
+  <a href="https://pastehtml.dev">pastehtml.dev</a>، ثمّ انسخ رابط
+  <code>https://&lt;token&gt;.pastehtml.dev/</code> الذي تحصل عليه.</p>
 </div>
 
 <div class="panel">
   <h3>الخيار (ب) — واجهة الـ API (سطرٌ واحد)</h3>
-  <p>صيَّرتَ ماركداونك إلى ملفّ مسبقًا؟ ارفعه مباشرةً من الطرفيّة:</p>
-<pre dir="ltr"><code class="language-bash code-snippet">curl -F "file=@document.html" https://pastehtml.dev/api/pastes</code></pre>
+  <p>ارفع ملفّ ماركداون موجودًا مباشرةً من الطرفيّة:</p>
+<pre dir="ltr"><code class="language-bash code-snippet">curl -F "file=@document.md" https://pastehtml.dev/api/pastes</code></pre>
   <p>ردُّ <code>201</code> يمنحك <code>live_url</code> القابل للمشاركة ورمز تحديثٍ <code>update_token</code>
   يُكشَف مرّةً واحدة — احفظه لتحدِّث الرابط نفسه بـ <code>PATCH</code> حين يتغيّر المستند. الدليل الكامل:
   <a href="https://pastehtml.dev/llms.txt">pastehtml.dev/llms.txt</a>.</p>
-  <p style="margin-top:0.9rem">يمكن للوكلاء تخطّي المِسبَك تمامًا: حوِّل الماركداون إلى هذه القشرة في الخادم ثمّ انشره عبر <bdi dir="ltr">POST</bdi>.</p>
+  <p>لرفع ملفّ مصدَّر من الأداة، استخدم ملفّ <code>.html</code> في الأمر نفسه.</p>
 </div>
+
+<p>بعد نشر صفحة تنوي مشاركتها بالرابط، افتح رابطها المباشر في نافذة تصفّح خاصّ أو في
+<a href="https://cloudbrowser.tv/browser-sandbox">متصفّح معزول جديد</a>. تحقّق من ظهور العناوين والصور
+وكتل الشيفرة بالشكل المتوقّع قبل إرسال الرابط.</p>
 
 <div class="issue"><h2>ما الذي تُضمِّنه الأداة</h2></div>
 
-<p>الملفّ المنشور ما هو إلا ماركداونك مضافًا إليه هذا المُصيِّر. وهذا هو قلبه — الشيفرة نفسها تعمل في
-المعاينة أعلاه وفي كلّ صفحةٍ تبنيها:</p>
+<p>يحتوي الملفّ المصدَّر من الأداة على نصّ الماركداون والمُصيِّر أدناه. تعمل الشيفرة نفسها في المعاينة
+وفي كلّ ملفّ HTML تصدّره الأداة:</p>
 
 <pre dir="ltr"><code class="language-html code-snippet">&lt;script type="text/markdown" id="md"&gt;
 # Your Markdown lives here, verbatim
